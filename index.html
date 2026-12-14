@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Miss You Baby</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card {
+    width: 90%;
+    max-width: 420px;
+    background: #111;
+    border: 1px solid #444;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255,255,255,0.08);
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.message {
+    color: #ccc;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    min-height: 55px;
+}
+
+button {
+    padding: 13px 30px;
+    border-radius: 30px;
+    border: 1px solid white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#yes {
+    background: white;
+    color: black;
+}
+
+#yes:hover {
+    background: #ccc;
+    transform: scale(1.08);
+}
+
+#no {
+    background: black;
+    color: white;
+    position: relative;
+}
+
+#no:hover {
+    background: #222;
+}
+
+.final {
+    display: none;
+    margin-top: 25px;
+    font-size: 20px;
+    line-height: 1.8;
+    animation: fadeIn 1s ease;
+}
+
+.final h2 {
+    margin-bottom: 15px;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #666;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 25px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+    .card {
+        padding: 30px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">♡</div>
+
+    <h1>I MISS YOU BABY</h1>
+
+    <p class="message">
+        I miss you more than words can explain.
+        I wish I could be beside you right now,
+        hold you close, and spend time with you.
+        <br><br>
+        No matter how far we are,
+        you're always in my heart.
+        <br><br>
+        So tell me, baby...
+    </p>
+
+    <p class="question">
+        Do you miss me too? 🖤
+    </p>
+
+    <div class="buttons" id="buttons">
+        <button id="yes" onclick="sayYes()">YES ♡</button>
+        <button id="no" onclick="moveNo()">NO</button>
+    </div>
+
+    <div class="final" id="final">
+        <h2>I KNEW IT! ♡</h2>
+        <p>
+            I MISS YOU SO MUCH TOO!
+            <br><br>
+            Sending you the biggest hug
+            until I can hug you for real.
+            <br><br>
+            I MISS YOU, BABY. 🖤
+        </p>
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE, ISHA DEE ♡
+    </div>
+
+</div>
+
+<script>
+const noButton = document.getElementById("no");
+
+function moveNo() {
+    noButton.style.position = "fixed";
+
+    const maxX = window.innerWidth - noButton.offsetWidth - 20;
+    const maxY = window.innerHeight - noButton.offsetHeight - 20;
+
+    const x = Math.random() * Math.max(0, maxX);
+    const y = Math.random() * Math.max(0, maxY);
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+}
+
+function sayYes() {
+    document.getElementById("buttons").style.display = "none";
+    document.querySelector(".message").style.display = "none";
+    document.querySelector(".question").style.display = "none";
+
+    document.getElementById("final").style.display = "block";
+
+    document.querySelector(".heart").innerHTML = "♥";
+}
+</script>
+
+</body>
+</html>
